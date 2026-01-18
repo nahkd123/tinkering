@@ -22,13 +22,13 @@ Download Termux from https://github.com/termux/termux-app and Termux X11 from ht
 - Termux app provides terminal emulator and Linux environment in order to run some Linux programs. Please note that not all Linux programs can run under Termux.
 - Termux X11 will be used for displaying and interacting with the GUI of Aseprite (and other desktop apps, if any). There is no Wayland version as far as I know.
 
-> [!Warning] About Google Play/F-Droid
+> [!Warning]
 > Termux on Google Play is actually different comparing to the one F-Droid and GitHub and not recommended for this setup guide (mostly because of limited permissions due to Play Store requirement), while F-Droid is also a bit outdated, but it may be used in case GitHub version cannot be installed, though some stuffs on F-Droid version might be a bit different. This guide is based on GitHub version.
 
-> [!Note] "Unsafe app blocked" popup
-> Google Play Protect blocks all apps that are targeting older version of Android. Since Termux on F-Droid/GitHub targets older version of Android in order to deal with limited permissions when targeting newer version, this popup will shows up. This also applies to any old apps that are targeting older version of Android, not just Termux.
+> [!Note]
+> About "Unsafe app blocked" popup: Google Play Protect blocks all apps that are targeting older version of Android. Since Termux on F-Droid/GitHub targets older version of Android in order to deal with limited permissions when targeting newer version, this popup will shows up. This also applies to any old apps that are targeting older version of Android, not just Termux.
 
-> [!Info] Linux containers on Android 16
+> [!Info]
 > Android 16 introduces Linux containers under Developer Settings menu. You may use it instead of setting up Termux, since a dedicated Linux containers support is always better than relying on user-space chroot environment like `proot`.
 
 ## Setting up Termux and display server
@@ -39,8 +39,8 @@ Upon starting Termux for the first time, you will need to update the packages in
 ~ $ pkg update && pkg upgrade
 ```
 
-> [!Note] About "File on system created by you" prompt
-> If you get this prompt while running `pkg upgrade` command but you don't know what you should do, you most likely want to select `Y` option, especially if this is your first time setting up Termux.
+> [!Note]
+> If you get "File on system created by you" prompt or something like that while running `pkg upgrade` command but you don't know what you should do, you most likely want to select `Y` option, especially if this is your first time setting up Termux.
 
 > [!Tip]
 > Hardware keyboard is highly recommended. In case you didn't have a hardware keyboard (or you can't connect it to your device), you can install SSH daemon in your Termux environment with the following command: `pkg install openssh`. After that, you can run `sshd` on your device, run `passwd` to set SSH password and then SSH to your device from your computer with `ssh -p 8022 <Local IP address of your device>`.
@@ -105,8 +105,8 @@ root@localhost:~# apt install fluxbox
 root@localhost:~# DISPLAY=:0 fluxbox &
 ```
 
-> [!Question] What is `DISPLAY:0`?
-> This is environment variable to set the display server so that GUI apps can interact with display server. Since our `termux-x11` is hosting display server at `:0`, you need to set `DISPLAY=:0` environment variable as well. If you don't want to type out `DISPLAY=:0` prefix every time you want to run GUI apps, consider adding `export DISPLAY=:0` to `~/.profile`.
+> [!Question]
+> About `DISPLAY=:0`: This is environment variable to set the display server so that GUI apps can interact with display server. Since our `termux-x11` is hosting display server at `:0`, you need to set `DISPLAY=:0` environment variable as well. If you don't want to type out `DISPLAY=:0` prefix every time you want to run GUI apps, consider adding `export DISPLAY=:0` to `~/.profile`.
 
 Of course this is entirely optional. If you only need to use Aseprite then you can skip this step and the app will enter full screen.
 
